@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Application</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>🎯 Quiz Master</h1>
+        <p>Test Your Knowledge</p>
+      </div>
+
+      <!-- Start Screen -->
+      <div id="startScreen" class="screen active">
+        <div class="start-content">
+          <h2>Welcome to Quiz Master!</h2>
+          <p>Challenge yourself with our exciting quiz questions</p>
+          <div class="quiz-info">
+            <p><strong>Total Questions:</strong> 10</p>
+            <p><strong>Time per Question:</strong> Unlimited</p>
+            <p><strong>Format:</strong> Multiple Choice</p>
+          </div>
+          <button class="btn btn-start" onclick="startQuiz()">
+            Start Quiz
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Screen -->
+      <div id="quizScreen" class="screen">
+        <div class="quiz-container">
+          <!-- Progress Bar -->
+          <div class="progress-section">
+            <div class="progress-info">
+              <span id="questionNumber">1/10</span>
+              <span id="scoreDisplay">Score: 0</span>
+            </div>
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Question -->
+          <div class="question-section">
+            <h2 id="question">Question text will appear here</h2>
+          </div>
+
+          <!-- Options -->
+          <div class="options-section">
+            <button
+              class="option-btn"
+              id="option0"
+              onclick="selectAnswer(0)"
+            ></button>
+            <button
+              class="option-btn"
+              id="option1"
+              onclick="selectAnswer(1)"
+            ></button>
+            <button
+              class="option-btn"
+              id="option2"
+              onclick="selectAnswer(2)"
+            ></button>
+            <button
+              class="option-btn"
+              id="option3"
+              onclick="selectAnswer(3)"
+            ></button>
+          </div>
+
+          <!-- Navigation -->
+          <div class="navigation">
+            <button
+              class="btn btn-secondary"
+              id="prevBtn"
+              onclick="previousQuestion()"
+              style="display: none"
+            >
+              Previous
+            </button>
+            <button
+              class="btn btn-primary"
+              id="nextBtn"
+              onclick="nextQuestion()"
+            >
+              Next Question
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Screen -->
+      <div id="resultsScreen" class="screen">
+        <div class="results-content">
+          <h2>Quiz Completed! 🎉</h2>
+          <div class="results-card">
+            <p class="final-score-label">Your Score</p>
+            <p class="final-score" id="finalScore">0/10</p>
+            <p class="percentage" id="percentageScore">0%</p>
+            <p class="result-message" id="resultMessage">Great effort!</p>
+          </div>
+          <div class="results-stats">
+            <p id="statsText">You answered X questions correctly out of 10</p>
+          </div>
+          <button class="btn btn-start" onclick="restartQuiz()">
+            Retake Quiz
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
